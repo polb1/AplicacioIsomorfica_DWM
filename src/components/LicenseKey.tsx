@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Check, Copy, Eye, EyeOff } from "lucide-react";
 import { maskLicenseKey } from "@/lib/license-status";
+
+const iconButton = "grid h-7 w-7 place-items-center rounded-md text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-100";
 
 export function LicenseKey({ value }: { value: string }) {
   const [visible, setVisible] = useState(false);
@@ -14,15 +17,13 @@ export function LicenseKey({ value }: { value: string }) {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <code className="rounded-md bg-slate-100 px-2 py-1 font-mono text-sm text-slate-800">
-        {visible ? value : maskLicenseKey(value)}
-      </code>
-      <button type="button" onClick={() => setVisible((v) => !v)} className="text-xs font-medium text-indigo-600 hover:underline">
-        {visible ? "Hide" : "Show"}
+    <div className="flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-950 py-1 pl-3 pr-1">
+      <code className="flex-1 truncate font-mono text-sm text-zinc-200">{visible ? value : maskLicenseKey(value)}</code>
+      <button type="button" onClick={() => setVisible((v) => !v)} className={iconButton} aria-label={visible ? "Hide key" : "Show key"} title={visible ? "Hide" : "Show"}>
+        {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
       </button>
-      <button type="button" onClick={copy} className="text-xs font-medium text-slate-500 hover:underline">
-        {copied ? "Copied!" : "Copy"}
+      <button type="button" onClick={copy} className={iconButton} aria-label="Copy key" title="Copy">
+        {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
       </button>
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { buttonPrimary } from "@/components/Card";
 import { FormField, FormMessage } from "@/components/FormField";
 import { type ActionState, initialActionState } from "@/lib/validation";
 import type { LicenseInput } from "@/types";
@@ -27,7 +28,7 @@ export function LicenseForm({ action, defaults, submitLabel }: Props) {
         <FormField label="Expiry date" name="expiryDate" type="date" defaultValue={defaults?.expiryDate} errors={e.expiryDate} required />
       </div>
       <FormMessage ok={state.ok} message={state.message} />
-      <button type="submit" disabled={pending} className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-500 disabled:opacity-60">
+      <button type="submit" disabled={pending} className={buttonPrimary}>
         {pending ? "Saving…" : submitLabel}
       </button>
     </form>

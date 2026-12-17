@@ -1,32 +1,37 @@
 import Link from "next/link";
+import { ArrowRight, BellRing, Users, Wallet } from "lucide-react";
+import { buttonPrimary, buttonSecondary } from "@/components/Card";
 
 const FEATURES = [
-  { title: "Renewal alerts", text: "See which licenses expire in the next 30 days and which have already lapsed." },
-  { title: "Seat tracking", text: "Assign seats to people by name and email. Never over-allocate a license." },
-  { title: "Cost overview", text: "Know exactly how much your software stack costs per year." },
+  { icon: BellRing, title: "Renewal alerts", text: "See which licenses expire in the next 30 days and which have already lapsed." },
+  { icon: Users, title: "Seat tracking", text: "Assign seats to people by name and email. Never over-allocate a license." },
+  { icon: Wallet, title: "Cost overview", text: "Know exactly how much your software stack costs per year." },
 ];
 
 export default function Home() {
   return (
-    <div className="py-10">
+    <div className="py-6 lg:py-12">
       <div className="max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">IT administration</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-          All your software licenses, in one place.
+        <p className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1 text-xs font-medium text-zinc-400">
+          <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" /> IT administration
+        </p>
+        <h1 className="mt-6 text-4xl font-bold tracking-tight text-zinc-100 sm:text-6xl">
+          All your software licenses, <span className="text-indigo-400">in one place.</span>
         </h1>
-        <p className="mt-5 text-lg text-slate-600">
+        <p className="mt-5 text-lg text-zinc-400">
           Keep track of products, keys, seats, renewals and costs — so nothing expires by surprise.
         </p>
-        <div className="mt-8 flex gap-3">
-          <Link href="/dashboard" className="rounded-md bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-500">Open dashboard</Link>
-          <Link href="/licenses" className="rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Browse licenses</Link>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/dashboard" className={buttonPrimary}>Open dashboard <ArrowRight className="h-4 w-4" /></Link>
+          <Link href="/licenses" className={buttonSecondary}>Browse licenses</Link>
         </div>
       </div>
-      <div className="mt-16 grid gap-6 sm:grid-cols-3">
-        {FEATURES.map((f) => (
-          <div key={f.title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="font-semibold text-slate-900">{f.title}</h2>
-            <p className="mt-2 text-sm text-slate-600">{f.text}</p>
+      <div className="mt-16 grid gap-4 sm:grid-cols-3">
+        {FEATURES.map(({ icon: Icon, title, text }) => (
+          <div key={title} className="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
+            <Icon className="h-5 w-5 text-indigo-400" />
+            <h2 className="mt-4 font-semibold text-zinc-100">{title}</h2>
+            <p className="mt-1.5 text-sm text-zinc-400">{text}</p>
           </div>
         ))}
       </div>
